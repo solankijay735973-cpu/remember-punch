@@ -1,3 +1,4 @@
+
 export default {
   async fetch(request, env) {
     const headers = {
@@ -5,6 +6,9 @@ export default {
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type"
     };
+
+    const reply = (data, status = 200) =>
+      Response.json(data, { status, headers });
 
     if (request.method === "OPTIONS") {
       return new Response(null, { headers });
@@ -17,31 +21,60 @@ export default {
         "SELECT id, name, country, message, created_at FROM tributes WHERE status = 'published' ORDER BY id DESC LIMIT 100"
       ).all();
 
-      return Response.json(results, { headers });
+      return reply(results);
     }
 
     if (url.pathname === "/api/tributes" && request.method === "POST") {
-      const body = await request.json();
+      try {
+        const body = await request.json();
 
-      const name = String(body.name || "Anonymous").trim().slice(0, 60);
-      const country = String(body.country || "").trim().slice(0, 60);
-      const message = String(body.message || "").trim().slice(0, 1000);
+        const token = String(body.turnstileToken || "");
+        if (!token) {
+          return reply({ error: "Please complete the security check." }, 400);
+        }
 
-      if (!message || message.length < 3) {
-        return Response.json({ error: "Please write a message." }, { status: 400, headers });
+        const verification = await fetch(
+          "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams({
+              secret: env.TURNSTILE_SECRET,
+              response: token
+            })
+          }
+        );
+
+        const result = await verification.json();
+
+        if (!result.success) {
+          return reply({ error: "Security verification failed. Please try again." }, 403);
+        }
+
+        const name = String(body.name || "Anonymous").trim().slice(0, 60);
+        const country = String(body.country || "").trim().slice(0, 60);
+        const message = String(body.message || "").trim().slice(0, 1000);
+
+        if (message.length < 3) {
+          return reply({ error: "Please write a longer message." }, 400);
+        }
+
+        if (/https?:\/\/|www\./i.test(message)) {
+          return reply({ error: "Links are not allowed." }, 400);
+        }
+
+        await env.DB.prepare(
+          "INSERT INTO tributes (name, country, message) VALUES (?, ?, ?)"
+        ).bind(name, country, message).run();
+
+        return reply({ success: true });
+      } catch {
+        return reply({ error: "Unable to submit your tribute. Please try again." }, 400);
       }
-
-      if (/https?:\/\/|www\./i.test(message)) {
-        return Response.json({ error: "Links are not allowed." }, { status: 400, headers });
-      }
-
-      await env.DB.prepare(
-        "INSERT INTO tributes (name, country, message) VALUES (?, ?, ?)"
-      ).bind(name, country, message).run();
-
-      return Response.json({ success: true }, { headers });
     }
 
-    return Response.json({ error: "Not found" }, { status: 404, headers });
+    return reply({ error: "Not found" }, 404);
   }
 };
