@@ -262,17 +262,47 @@
       </div>
     </section>
 
-    <section id="tributes">
-      <h2>A World of Tributes</h2>
-      <p>
-        A place for people everywhere to share their
-        memories, prayers and messages for Punch.
-      </p>
-      <p>
-        Our worldwide tribute wall is coming soon.
-        Every kind message will help keep his memory alive.
-      </p>
-    </section>
+    
+<section id="tributes">
+  <h2>A World of Tributes ❤️</h2>
+  <p>
+    Share a message, memory or prayer for Punch.
+    From every country, every language and every heart.
+  </p>
+
+  <form id="tributeForm">
+    <p>
+      <input id="tributeName" type="text"
+        placeholder="Your name (optional)"
+        maxlength="60">
+    </p>
+    <p>
+      <input id="tributeCountry" type="text"
+        placeholder="Your country (optional)"
+        maxlength="60">
+    </p>
+    <p>
+      <textarea id="tributeMessage"
+        placeholder="Write your tribute to Punch..."
+        maxlength="1000" required></textarea>
+    </p>
+
+    <div class="cf-turnstile"
+      data-sitekey="0x4AAAAAAGrXUXuI3ejUuRA0"
+      data-callback="turnstileVerified">
+    </div>
+
+    <button class="button" type="submit">
+      Send Tribute ❤️
+    </button>
+    <p id="tributeStatus" role="status"></p>
+  </form>
+
+  <div id="tributeList">
+    <p>Loading tributes...</p>
+  </div>
+</section>
+    
 
     <section id="mission" class="soft">
       <h2>Beyond a Memorial</h2>
@@ -317,5 +347,92 @@
     <p>Built with love for animals everywhere.</p>
   </footer>
 
+<script>
+window.turnstileVerified = function () {};
+
+const tributeForm = document.getElementById("tributeForm");
+const tributeStatus = document.getElementById("tributeStatus");
+const tributeList = document.getElementById("tributeList");
+
+const API = "https://remember-punch-api.randomtalk.workers.dev/api/tributes";
+
+async function loadTributes() {
+  try {
+    const response = await fetch(API);
+    if (!response.ok) throw new Error("Could not load tributes");
+
+    const tributes = await response.json();
+    tributeList.replaceChildren();
+
+    if (tributes.length === 0) {
+      tributeList.textContent = "Be the first to leave Punch a tribute. ❤️";
+      return;
+    }
+
+    tributes.forEach(tribute => {
+      const card = document.createElement("article");
+      card.className = "tribute-card";
+
+      const message = document.createElement("p");
+      message.textContent = tribute.message;
+
+      const author = document.createElement("p");
+      author.textContent =
+        (tribute.name || "Anonymous") +
+        (tribute.country ? " · " + tribute.country : "");
+
+      card.append(message, author);
+      tributeList.appendChild(card);
+    });
+  } catch {
+    tributeList.textContent = "Tributes could not be loaded. Please try again.";
+  }
+}
+
+tributeForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const token = window.turnstile?.getResponse();
+
+  if (!token) {
+    tributeStatus.textContent = "Please complete the security check.";
+    return;
+  }
+
+  tributeStatus.textContent = "Sending your tribute...";
+
+  try {
+    const response = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: document.getElementById("tributeName").value,
+        country: document.getElementById("tributeCountry").value,
+        message: document.getElementById("tributeMessage").value,
+        turnstileToken: token
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) throw new Error(result.error || "Submission failed");
+
+    tributeStatus.textContent = "Your tribute has been shared. ❤️";
+    tributeForm.reset();
+    window.turnstile?.reset();
+    await loadTributes();
+  } catch (error) {
+    tributeStatus.textContent = error.message;
+    window.turnstile?.reset();
+  }
+});
+
+loadTributes();
+</script>
+<script
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  async defer>
+</script>
+  
 </body>
 </html>
