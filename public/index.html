@@ -3,96 +3,263 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#29251f">
-  <title>Remember Punch | A World of Love</title>
-  <meta name="description" content="A global memorial for Punch and a voice for animal welfare.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f4ed">
+  <meta name="description" content="Remember Punch. A little life. A world of love. A worldwide memorial inspiring compassion and better animal welfare.">
+  <title>Remember Punch ❤️ | A Little Life. A World of Love.</title>
+
   <style>
-    * { box-sizing: border-box; }
-    body {
+    :root {
+      --cream: #f8f4ed;
+      --white: #fffefa;
+      --brown: #49372d;
+      --muted: #79695e;
+      --green: #65775b;
+      --gold: #c69b5b;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: Georgia, serif;
-      background: #faf8f4;
-      color: #302a24;
+      padding: 0;
     }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--brown);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.7;
+    }
+
     header {
-      padding: 22px;
       text-align: center;
-      background: #29251f;
-      color: #fff;
+      padding: 25px 16px 15px;
     }
-    header h1 { letter-spacing: 4px; margin: 0; }
+
+    header h1 {
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      letter-spacing: 2px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-style: italic;
+    }
+
     nav {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 20px;
-      padding: 16px;
-      background: #39332c;
+      padding: 15px;
+      border-top: 1px solid #e8dfd3;
+      border-bottom: 1px solid #e8dfd3;
     }
-    nav a { color: white; text-decoration: none; }
+
+    nav a {
+      color: var(--brown);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover { color: var(--green); }
+
     .hero {
       text-align: center;
-      padding: 90px 20px;
-      background: linear-gradient(145deg,#e9dfd0,#c9b49a);
+      padding: 55px 18px 45px;
+      background: #eee6d9;
     }
-    .hero h2 { font-size: clamp(38px,8vw,64px); margin: 0 0 18px; }
-    .hero p { font-size: 19px; line-height: 1.7; }
+
+    .hero h2 {
+      font-size: clamp(2.1rem, 7vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 25px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .hero img {
+      display: block;
+      width: min(100%, 760px);
+      max-height: 480px;
+      object-fit: contain;
+      margin: 30px auto 0;
+      border-radius: 18px;
+      box-shadow: 0 8px 28px #49372d20;
+    }
+
     .button {
       display: inline-block;
-      margin-top: 20px;
-      padding: 14px 25px;
-      background: #514335;
+      background: var(--green);
       color: white;
-      text-decoration: none;
+      padding: 12px 25px;
       border-radius: 30px;
+      text-decoration: none;
+      margin-top: 10px;
     }
+
     section {
-      max-width: 850px;
+      max-width: 950px;
       margin: auto;
-      padding: 55px 22px;
+      padding: 65px 20px;
       text-align: center;
-      line-height: 1.8;
     }
-    section h2 { font-size: 30px; }
+
+    section h2 {
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      margin-bottom: 18px;
+    }
+
+    section p {
+      max-width: 720px;
+      margin: 10px auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .gallery figure {
+      background: var(--white);
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px #49372d12;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: contain;
+      border-radius: 9px;
+      background: #eee6d9;
+    }
+
+    .gallery figcaption {
+      padding: 10px 5px 4px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .soft {
+      background: #eee9df;
+    }
+
+    .closing {
+      background: #e5e9df;
+    }
+
     footer {
-      background: #29251f;
-      color: white;
       text-align: center;
-      padding: 30px 15px;
+      padding: 35px 18px;
+      background: var(--brown);
+      color: #fffefa;
+    }
+
+    footer p { margin: 5px; }
+
+    @media (max-width: 480px) {
+      nav { gap: 12px; }
+      nav a { font-size: 0.85rem; }
+      section { padding: 48px 18px; }
     }
   </style>
 </head>
+
 <body>
+
   <header>
-    <h1>REMEMBER PUNCH</h1>
+    <h1>REMEMBER PUNCH ❤️</h1>
     <p>A little life. A world of love.</p>
   </header>
 
   <nav>
     <a href="#story">His Story</a>
+    <a href="#gallery">Photographs</a>
     <a href="#tributes">Tributes</a>
     <a href="#mission">Our Mission</a>
-    <a href="#justice">Transparency</a>
+    <a href="#transparency">Transparency</a>
   </nav>
 
   <main>
     <div class="hero">
       <h2>Remember Punch ❤️</h2>
-      <p>One little life touched millions of hearts.<br>
-      His story will continue to inspire kindness.</p>
+      <p>
+        One little life touched millions of hearts.
+        His story will continue to inspire kindness,
+        compassion and love for animals everywhere.
+      </p>
       <a class="button" href="#tributes">Leave a Tribute</a>
+
+      <img
+        src="HZQ-PCFbYAA_Kkg.jpg"
+        alt="Punch, remembered with love"
+      >
     </div>
 
     <section id="story">
       <h2>His Story</h2>
       <p>
         Punch was a young Japanese macaque whose story
-        reached people across the world. His journey
-        brought attention to the importance of compassion
-        and the welfare of animals.
+        reached people across the world.
       </p>
-      <p>We remember him with love and respect.</p>
+      <p>
+        His journey brought attention to the importance
+        of compassion, understanding and the welfare
+        of animals.
+      </p>
+      <p>
+        We remember him with love, dignity and respect.
+        His story reminds us that every life matters.
+      </p>
+    </section>
+
+    <section id="gallery" class="soft">
+      <h2>Punch — Remembered Forever ❤️</h2>
+      <p>
+        A small collection of photographs celebrating
+        a life that touched so many hearts.
+      </p>
+
+      <div class="gallery">
+        <figure>
+          <img
+            src="HZQ-PCFbYAA_Kkg.jpg"
+            alt="Photograph of Punch"
+            loading="lazy"
+          >
+          <figcaption>Remembering Punch with love.</figcaption>
+        </figure>
+
+        <figure>
+          <img
+            src="HZQ-SWhaEAAyGb2.jpg"
+            alt="Photograph of Punch"
+            loading="lazy"
+          >
+          <figcaption>A life that will not be forgotten.</figcaption>
+        </figure>
+
+        <figure>
+          <img
+            src="HZQf1rOXgAAnKsm.jpg"
+            alt="Photograph of Punch"
+            loading="lazy"
+          >
+          <figcaption>Forever in our hearts.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="tributes">
@@ -101,32 +268,54 @@
         A place for people everywhere to share their
         memories, prayers and messages for Punch.
       </p>
-      <p>Our worldwide tribute wall is coming soon.</p>
+      <p>
+        Our worldwide tribute wall is coming soon.
+        Every kind message will help keep his memory alive.
+      </p>
     </section>
 
-    <section id="mission">
+    <section id="mission" class="soft">
       <h2>Beyond a Memorial</h2>
       <p>
         We want Punch's story to inspire better animal
         welfare, responsible care, compassion and
         protection for animals everywhere.
       </p>
+      <p>
+        Let remembrance become kindness.
+        Let kindness become action.
+      </p>
     </section>
 
-    <section id="justice">
-      <h2>Transparency & Accountability</h2>
+    <section id="transparency">
+      <h2>Transparency &amp; Accountability</h2>
       <p>
         We believe in evidence, transparency and
         independent examination of animal welfare concerns.
-        We seek answers and better protections for animals.
+      </p>
+      <p>
+        We seek answers, responsible discussion and
+        better protections for animals.
+      </p>
+      <p>
+        We are committed to distinguishing verified facts
+        from unanswered questions.
+      </p>
+    </section>
+
+    <section class="closing">
+      <h2>One Little Life. A World of Love. ❤️</h2>
+      <p>
+        May Punch's memory inspire compassion
+        across every country and every generation.
       </p>
     </section>
   </main>
 
   <footer>
-    <h3>Remember Punch</h3>
-    <p>One Little Life. A World of Love.</p>
+    <p><strong>Remember Punch ❤️</strong></p>
     <p>Built with love for animals everywhere.</p>
   </footer>
+
 </body>
 </html>
