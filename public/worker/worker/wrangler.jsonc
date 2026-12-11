@@ -1,0 +1,12 @@
+{
+  "name": "remember-punch-api",
+  "main": "index.js",
+  "compatibility_date": "2026-12-12",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "remember-punch-tributes",
+      "database_id": "7082f7ba-9c8d-499c-968f-6a9b558875f7"
+    }
+  ]
+}
