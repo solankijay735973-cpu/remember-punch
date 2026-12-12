@@ -41,7 +41,7 @@ export default {
               "Content-Type": "application/x-www-form-urlencoded"
             },
             body: new URLSearchParams({
-              secret: env.TURNSTILE_SECRET,
+              secret: env.TURNSTILE_SECRET_KEY,
               response: token
             })
           }
