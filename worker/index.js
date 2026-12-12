@@ -49,9 +49,16 @@ export default {
 
         const result = await verification.json();
 
-        if (!result.success) {
-          return reply({ error: "Security verification failed. Please try again." }, 403);
-        }
+if (!result.success) {
+  console.error(
+    "Turnstile verification failed:",
+    result["error-codes"] || ["unknown"]
+  );
+
+  return reply({
+    error: "Security verification failed. Please try again."
+  }, 403);
+}
 
         const name = String(body.name || "Anonymous").trim().slice(0, 60);
         const country = String(body.country || "").trim().slice(0, 60);
